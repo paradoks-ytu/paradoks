@@ -1,4 +1,55 @@
 # Paradoks
+## Architecture Summary
+- Backend: Java 21 and Spring Boot
+- Frontend: React and Vite
+- Database: PostgreSQL and H2 Database
+## GO Product Roadmap
+|                | November | December | January |
+|:---------------| :--- | :--- | :--- |
+| **Release**  | Club Introductions | Student Operations | Events and Messaging |
+| **Goal**       | Enable clubs to open memberships and introduce themselves | Enable students to register and join clubs | Enable clubs to share events and allow users to communicate via messaging |
+| **Features** | - Club membership operations<br>- Customized club pages | - Student membership operations<br>- Personal student profiles<br>- Club joining operations | - Club events<br>- Club posts<br>- User-to-user messaging |
+| **Metrics**  | - Club enrollments | - Increased club enrollment count compared to previous month<br>- Student enrollments | - Increased student enrollment count compared to previous month<br>- Active club posts and events<br>- Active communication between clubs and users |
+## Setup
+### Backend
+To set up the backend, you can start the system directly via the `AgileProjectApplication` class using IntelliJ IDEA in the `backend` directory,
+or build the project from the same directory using `mvn clean compile`.
+### Frontend
+To set up the frontend, navigate to the `frontend` folder and run `npm i` followed by `npm run dev` to start the system.
+### Database
+PostgreSQL is used for the database. An example of starting the database via Docker is as follows.
+
+NOTE: The variables used here serve as environment variables for the backend. Please make sure these variables match the `backend/.env` file.
+```bash
+docker run --name agile-postgres \
+            -e POSTGRES_USER=agile \
+            -e POSTGRES_PASSWORD='agile123!' \
+            -e POSTGRES_DB=agiledb \
+            -p 5432:5432 \
+            -d postgres:15
+```
+## Environment
+Our application requires two separate variable environments for the backend and frontend.
+These variable files are `.env` files located in the root directory of each project.
+### Frontend
+It is sufficient to enter the URL of our backend server.
+#### Example
+```.env
+VITE_API_URL=http://127.0.0.1:8080
+```
+### Backend
+We need to enter the URL of our frontend application and the database credentials.
+The environment variables added to the `.env` file must also be registered into the system via the `AgileProjectApplication` class.
+#### Example
+```.env
+FRONTEND_URL=http://127.0.0.1:5173
+DB_HOST=localhost:5432
+DB_DATABASE=agiledb
+DB_USERNAME=agile
+DB_PASSWORD=agile123!
+```
+
+# Paradoks
 
 ## Mimari Özeti
 
